@@ -4,6 +4,7 @@ const fetch = (...args) => import('node-fetch').then(({ default: fetch }) => fet
 
 const app = express();
 const PORT = process.env.PORT || 4000;
+const HOST = process.env.HOST || '127.0.0.1';
 const OLLAMA_URL = process.env.OLLAMA_URL || 'http://localhost:11434';
 const DEFAULT_MODEL = process.env.MATH_AI_MODEL || 'glm-4.7-flash:q4_K_M';
 
@@ -132,7 +133,7 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`MathAI körs på http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`MathAI körs på http://${HOST}:${PORT}`);
   console.log(`Standardmodell: ${DEFAULT_MODEL} | Ollama: ${OLLAMA_URL}`);
 });
