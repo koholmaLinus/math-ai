@@ -98,7 +98,14 @@ function addMessageEl(role, content) {
   if (role === 'user') {
     bubble.textContent = content;
   } else {
-    bubble.innerHTML = renderMarkdown(content);
+    const rendered = renderMarkdown(content);
+    if (window.DOMPurify) {
+      bubble.innerHTML = DOMPurify.sanitize(rendered, {
+        USE_PROFILES: { html: true },
+      });
+    } else {
+      bubble.textContent = content;
+    }
     renderLatex(bubble);
   }
   wrap.appendChild(avatar);

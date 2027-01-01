@@ -24,6 +24,7 @@ npm start
 | Variabel | Default | Beskrivning |
 |----------|---------|-------------|
 | `PORT` | `4000` | Port för webbappen |
+| `HOST` | `127.0.0.1` | Bind-adress för webbservern |
 | `OLLAMA_URL` | `http://localhost:11434` | Adress till Ollama |
 | `MATH_AI_MODEL` | `glm-4.7-flash:q4_K_M` | Vilken modell som används |
 
