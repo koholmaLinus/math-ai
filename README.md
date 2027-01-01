@@ -24,9 +24,10 @@ MATH_AI_MODEL=llama3.2:3b npm start
 Open [http://localhost:4000](http://localhost:4000). The app uses Ollama at
 `http://localhost:11434` by default.
 
-The default model can run on a modest computer, though response speed depends
-on your hardware. To use a different model, pull it with `ollama pull` and set
-`MATH_AI_MODEL` when starting the app.
+The default model, `glm-4.7-flash:q4_K_M`, is about 19 GB and requires a more
+powerful computer. For weaker computers, use `llama3.2:3b`, which is about 2 GB.
+To use a different model, pull it with `ollama pull` and set `MATH_AI_MODEL`
+when starting the app.
 
 ## Configuration
 
