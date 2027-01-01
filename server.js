@@ -133,6 +133,13 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.parse.failed') {
+    return res.status(400).json({ error: 'Ogiltig JSON' });
+  }
+  next(err);
+});
+
 app.listen(PORT, HOST, () => {
   console.log(`MathAI körs på http://${HOST}:${PORT}`);
   console.log(`Standardmodell: ${DEFAULT_MODEL} | Ollama: ${OLLAMA_URL}`);
