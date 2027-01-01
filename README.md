@@ -1,52 +1,54 @@
-# MathAI — Matematik-AI
+# MathAI
 
-En webbaserad matematik-AI som förklarar **hur** matematik fungerar, steg för steg, med naturligt språk och LaTeX-formler.
+MathAI is a web app that explains mathematics step by step. It uses a local
+language model served by [Ollama](https://ollama.com).
 
-Backend: Node.js + Express, som pratar med din **lokala LLM via Ollama**.
-Frontend: Vacker responsiv webbapp med KaTeX (formler), Markdown-rendering, mörkt/ljust tema och chat-gränssnitt.
+## Requirements
 
-## Krav
-- Node.js (v22+)
-- [Ollama](https://ollama.com) som körs lokalt på `http://localhost:11434`
-- En modell nedladdad i Ollama (default: `glm-4.7-flash:q4_K_M`, ändra via miljövariabel)
+- Node.js 22 or newer
+- Ollama
 
-## Kom igång
+## Install and run
+
+Clone the repository, install its dependencies, download the small
+`llama3.2:3b` model, and start the app:
 
 ```bash
-cd ~/Projects/math-ai
+git clone https://github.com/koholmaLinus/math-ai.git
+cd math-ai
 npm install
-npm start
+ollama pull llama3.2:3b
+MATH_AI_MODEL=llama3.2:3b npm start
 ```
 
-Öppna sedan **http://localhost:4000** i webbläsaren.
+Open [http://localhost:4000](http://localhost:4000). The app uses Ollama at
+`http://localhost:11434` by default.
 
-### Konfiguration (miljövariabler)
-| Variabel | Default | Beskrivning |
-|----------|---------|-------------|
-| `PORT` | `4000` | Port för webbappen |
-| `HOST` | `127.0.0.1` | Bind-adress för webbservern |
-| `OLLAMA_URL` | `http://localhost:11434` | Adress till Ollama |
-| `MATH_AI_MODEL` | `glm-4.7-flash:q4_K_M` | Vilken modell som används |
+The default model can run on a modest computer, though response speed depends
+on your hardware. To use a different model, pull it with `ollama pull` and set
+`MATH_AI_MODEL` when starting the app.
 
-Exempel med annan modell:
+## Configuration
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `4000` | Web app port |
+| `HOST` | `127.0.0.1` | Address the server listens on |
+| `OLLAMA_URL` | `http://localhost:11434` | Ollama server URL |
+| `MATH_AI_MODEL` | `glm-4.7-flash:q4_K_M` | Default Ollama model |
+
+## Development
+
 ```bash
-MATH_AI_MODEL=llama3 npm start
+npm test
+npm audit
 ```
 
-## Kör som systemd-tjänst (rekommenderat)
+The automated chat API test starts the app with a local Ollama mock; it does not
+download a model or require a running Ollama instance. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for contribution and test instructions.
 
-En systemd user service hanterar att servern alltid körs och startar om automatiskt.
+## Documentation
 
-```bash
-systemctl --user enable --now math-ai
-systemctl --user status math-ai
-```
-
-Loggar:
-```bash
-journalctl --user -u math-ai -f
-```
-
-## Mer information
-- Första frågan kan ta 1–2 minuter medan den 19 GB stora modellen laddas in i minnet.
-- Ollama körs separat och fortsätter köra som egen tjänst.
+- [Swedish README](README.sv.md)
+- [Contributing guide](CONTRIBUTING.md)
